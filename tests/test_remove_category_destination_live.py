@@ -16,6 +16,7 @@ from collections.abc import Callable
 from typing import Any
 
 from soar_sdk.app import App
+
 from src.asset import Asset
 from src.zscaler_client import get_client
 

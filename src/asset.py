@@ -14,7 +14,7 @@
 import re
 
 from pydantic import field_validator
-from soar_sdk.asset import BaseAsset, AssetField
+from soar_sdk.asset import AssetField, BaseAsset
 
 _VANITY_DOMAIN_PATTERN = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$")
 

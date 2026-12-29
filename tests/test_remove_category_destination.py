@@ -17,6 +17,7 @@ from typing import Any
 
 import pytest
 from soar_sdk.app import App
+
 from src.app import create_zscaler_soar_connector_app
 
 

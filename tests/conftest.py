@@ -13,9 +13,8 @@
 # limitations under the License.
 import os
 import secrets
+from collections.abc import Callable, Iterator
 from hashlib import md5, sha256
-from collections.abc import Callable
-from collections.abc import Iterator
 from pathlib import Path
 from typing import Any, TypedDict
 from uuid import uuid4

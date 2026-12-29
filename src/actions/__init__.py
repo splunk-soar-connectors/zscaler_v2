@@ -19,50 +19,49 @@
 from soar_sdk.app import App
 from soar_sdk.meta.actions import ActionLock
 
-from .get_report import get_report
-from .list_url_categories import ListUrlCategoriesSummary, list_url_categories
+from .add_category_destination import add_category_destination
+from .add_group_user import add_user_to_group
+from .allow_web_destination import (
+    AllowWebDestinationSummary,
+    allow_web_destination,
+)
 from .block_web_destination import (
     BlockWebDestinationSummary,
     block_web_destination,
+)
+from .create_destination_group import create_destination_group
+from .delete_destination_group import (
+    DeleteDestinationGroupSummary,
+    delete_destination_group,
+)
+from .edit_destination_group import edit_destination_group
+from .get_admin_users import GetAdminUsersSummary, get_admin_users
+from .get_allowlist import GetAllowlistSummary, get_allowlist
+from .get_category_details import GetCategoryDetailsSummary, get_category_details
+from .get_denylist import GetDenylistSummary, get_denylist
+from .get_departments import GetDepartmentsSummary, get_departments
+from .get_groups import GetGroupsSummary, get_groups
+from .get_report import get_report
+from .get_users import GetUsersSummary, get_users
+from .list_destination_groups import (
+    ListDestinationGroupSummary,
+    list_destination_groups,
+)
+from .list_url_categories import ListUrlCategoriesSummary, list_url_categories
+from .lookup_web_destination import lookup_web_destination
+from .make_request import make_request
+from .remove_allowed_web_destination import (
+    RemoveAllowedWebDestinationSummary,
+    remove_allowed_web_destination,
 )
 from .remove_blocked_web_destination import (
     RemoveBlockedWebDestinationSummary,
     remove_blocked_web_destination,
 )
-from .allow_web_destination import (
-    AllowWebDestinationSummary,
-    allow_web_destination,
-)
-from .remove_allowed_web_destination import (
-    RemoveAllowedWebDestinationSummary,
-    remove_allowed_web_destination,
-)
-from .lookup_web_destination import lookup_web_destination
-from .submit_file import submit_file
-from .get_admin_users import GetAdminUsersSummary, get_admin_users
-from .get_users import GetUsersSummary, get_users
-from .get_groups import GetGroupsSummary, get_groups
-from .add_group_user import add_user_to_group
-from .remove_group_user import remove_user_from_group
-from .get_allowlist import GetAllowlistSummary, get_allowlist
-from .get_denylist import GetDenylistSummary, get_denylist
-from .update_user import update_user
-from .add_category_destination import add_category_destination
 from .remove_category_destination import remove_category_destination
-from .create_destination_group import create_destination_group
-from .list_destination_groups import (
-    ListDestinationGroupSummary,
-    list_destination_groups,
-)
-from .edit_destination_group import edit_destination_group
-from .delete_destination_group import (
-    DeleteDestinationGroupSummary,
-    delete_destination_group,
-)
-from .get_departments import GetDepartmentsSummary, get_departments
-from .get_category_details import GetCategoryDetailsSummary, get_category_details
-from .make_request import make_request
-
+from .remove_group_user import remove_user_from_group
+from .submit_file import submit_file
+from .update_user import update_user
 
 _ASSET_MUTATION_LOCK = ActionLock()
 

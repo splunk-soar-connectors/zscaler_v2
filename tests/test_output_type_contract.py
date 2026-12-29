@@ -11,28 +11,22 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-from src.app import create_zscaler_soar_connector_app
-from src.actions.add_group_user import (
-    AddGroupUserOutput,
-    DepartmentOutput as AddGroupDepartmentOutput,
-    GroupsOutput as AddGroupGroupsOutput,
-)
+from src.actions.add_group_user import AddGroupUserOutput
+from src.actions.add_group_user import DepartmentOutput as AddGroupDepartmentOutput
+from src.actions.add_group_user import GroupsOutput as AddGroupGroupsOutput
 from src.actions.get_admin_users import (
     AdminscopescopeentitiesOutput,
     AdminscopescopegroupmemberentitiesOutput,
     GetAdminUsersOutput,
     RoleOutput,
 )
-from src.actions.remove_group_user import (
-    DepartmentOutput as RemoveGroupDepartmentOutput,
-    GroupsOutput as RemoveGroupGroupsOutput,
-    RemoveGroupUserOutput,
-)
-from src.actions.update_user import (
-    DepartmentOutput as UpdateUserDepartmentOutput,
-    GroupsOutput as UpdateUserGroupsOutput,
-    UpdateUserOutput,
-)
+from src.actions.remove_group_user import DepartmentOutput as RemoveGroupDepartmentOutput
+from src.actions.remove_group_user import GroupsOutput as RemoveGroupGroupsOutput
+from src.actions.remove_group_user import RemoveGroupUserOutput
+from src.actions.update_user import DepartmentOutput as UpdateUserDepartmentOutput
+from src.actions.update_user import GroupsOutput as UpdateUserGroupsOutput
+from src.actions.update_user import UpdateUserOutput
+from src.app import create_zscaler_soar_connector_app
 
 
 def _outputs_by_action() -> dict[str, dict[str, dict[str, object]]]:

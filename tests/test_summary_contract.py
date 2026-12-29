@@ -13,7 +13,6 @@
 # limitations under the License.
 from src.app import create_zscaler_soar_connector_app
 
-
 POLICY_CHANGE_SUMMARY = {
     "action_result.summary.ignored.*",
     "action_result.summary.updated.*",

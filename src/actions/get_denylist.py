@@ -15,7 +15,6 @@ import ipaddress
 import time
 
 import regex
-
 from soar_sdk.abstract import SOARClient
 from soar_sdk.action_results import ActionOutput, OutputField
 from soar_sdk.exceptions import ActionFailure

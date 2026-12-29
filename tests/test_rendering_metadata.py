@@ -13,7 +13,6 @@
 # limitations under the License.
 from src.app import create_zscaler_soar_connector_app
 
-
 EXPECTED_TABLE_COLUMNS = {
     "get_admin_users": [
         "Admin ID",
