@@ -41,9 +41,7 @@ def test_get_users_live_returns_oneapi_rows(
     assert all(isinstance(row["name"], str) for row in rows)
     assert all(isinstance(row["email"], str) for row in rows)
     assert all(isinstance(row["groups"], list) for row in rows)
-    assert all(
-        "department" not in row or isinstance(row["department"], dict) for row in rows
-    )
+    assert all("department" not in row or isinstance(row["department"], dict) for row in rows)
     assert all("pilotUser" in row for row in rows)
     assert result.get_summary() == {"total_users": len(rows)}
 
@@ -60,9 +58,7 @@ def test_get_users_live_filters_by_department(
     initial_result = connector_app.actions_manager.get_action_results()[-1]
     assert initial_result.get_status() is True, initial_result.get_message()
     department_name = next(
-        user["department"]["name"]
-        for user in initial_result.get_data()
-        if user.get("department")
+        user["department"]["name"] for user in initial_result.get_data() if user.get("department")
     )
 
     filtered_input = build_live_soar_action_input(
@@ -91,9 +87,7 @@ def test_get_users_live_filters_managed_user_by_name_and_group(
     base_group_id = managed_zia_test_identity["base_group_id"]
     asset = Asset.model_validate(live_asset_config)
     with get_client(asset) as client:
-        group, _response, error = client.zia.user_management.get_group(
-            str(base_group_id)
-        )
+        group, _response, error = client.zia.user_management.get_group(str(base_group_id))
         assert error is None
         assert group is not None
         assert isinstance(group.name, str)

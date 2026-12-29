@@ -58,9 +58,7 @@ class UpdateUserOutput(PermissiveActionOutput):
     name: str | None = OutputField(example_values=["test First Last"])
 
 
-def update_user(
-    params: UpdateUserParams, soar: SOARClient, asset: Asset
-) -> UpdateUserOutput:
+def update_user(params: UpdateUserParams, soar: SOARClient, asset: Asset) -> UpdateUserOutput:
     if not params.user_id.is_integer() or params.user_id <= 0:
         message = "user_id must be a positive integer."
         soar.set_message(message)

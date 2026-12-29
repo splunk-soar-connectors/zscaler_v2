@@ -54,13 +54,11 @@ def test_edit_destination_group_live_edits_activates_and_cleans_up(
     group_id: int | None = None
 
     with get_client(asset) as client:
-        created, _response, create_error = (
-            client.zia.cloud_firewall.add_ip_destination_group(
-                name=initial_name,
-                type="DSTN_IP",
-                addresses=[_ORIGINAL_ADDRESS],
-                description="Temporary edit_destination_group fixture",
-            )
+        created, _response, create_error = client.zia.cloud_firewall.add_ip_destination_group(
+            name=initial_name,
+            type="DSTN_IP",
+            addresses=[_ORIGINAL_ADDRESS],
+            description="Temporary edit_destination_group fixture",
         )
         assert create_error is None
         assert created is not None
@@ -83,8 +81,8 @@ def test_edit_destination_group_live_edits_activates_and_cleans_up(
         result = connector_app.actions_manager.get_action_results()[-1]
 
         with get_client(asset) as client:
-            _changed, response, get_error = (
-                client.zia.cloud_firewall.get_ip_destination_group(group_id)
+            _changed, response, get_error = client.zia.cloud_firewall.get_ip_destination_group(
+                group_id
             )
             assert get_error is None
             assert response is not None
@@ -118,9 +116,7 @@ def test_edit_destination_group_live_preserves_omissions_and_clears_lists(
 ) -> None:
     asset = Asset.model_validate(live_asset_config)
     with get_client(asset) as client:
-        categories, response, category_error = (
-            client.zia.url_categories.list_categories()
-        )
+        categories, response, category_error = client.zia.url_categories.list_categories()
         assert category_error is None
         assert categories
         assert response is not None
@@ -169,8 +165,8 @@ def test_edit_destination_group_live_preserves_omissions_and_clears_lists(
         result = connector_app.actions_manager.get_action_results()[-1]
 
         with get_client(asset) as client:
-            _group, response, get_error = (
-                client.zia.cloud_firewall.get_ip_destination_group(group_id)
+            _group, response, get_error = client.zia.cloud_firewall.get_ip_destination_group(
+                group_id
             )
             assert get_error is None
             assert response is not None

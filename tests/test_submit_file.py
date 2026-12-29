@@ -169,6 +169,4 @@ def test_submit_file_rejects_unknown_vault_id(
     )
 
     assert result.get_status() is False
-    assert "Vault file could not be found with the supplied vault ID" in (
-        result.get_message()
-    )
+    assert "Vault file could not be found with the supplied vault ID" in (result.get_message())

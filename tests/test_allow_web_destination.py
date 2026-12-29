@@ -30,9 +30,7 @@ from src.app import create_zscaler_soar_connector_app
         ("2001:db8::10", "2001:db8::10"),
     ],
 )
-def test_validate_web_destination_normalizes_supported_values(
-    value: str, expected: str
-) -> None:
+def test_validate_web_destination_normalizes_supported_values(value: str, expected: str) -> None:
     assert validate_web_destination(value) == expected
 
 
@@ -81,10 +79,7 @@ def test_allow_web_destination_validation_runs_before_authentication(
 
 def test_allow_web_destination_replaces_old_actions_and_has_expected_contract() -> None:
     app = create_zscaler_soar_connector_app()
-    actions = {
-        action.identifier: action
-        for action in app.actions_manager.get_actions_meta_list()
-    }
+    actions = {action.identifier: action for action in app.actions_manager.get_actions_meta_list()}
 
     assert "allow_ip" not in actions
     assert "allow_url" not in actions
@@ -92,9 +87,7 @@ def test_allow_web_destination_replaces_old_actions_and_has_expected_contract() 
     action = actions["allow_web_destination"]
     serialized = action.model_dump()
     parameter = serialized["parameters"]["destinations"]
-    outputs = {
-        output["data_path"]: output["data_type"] for output in serialized["output"]
-    }
+    outputs = {output["data_path"]: output["data_type"] for output in serialized["output"]}
 
     assert action.action == "allow web destination"
     assert action.type == "contain"

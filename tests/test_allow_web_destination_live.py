@@ -57,18 +57,14 @@ def test_allow_web_destination_live_handles_mixed_inputs_and_is_idempotent(
         second_result = connector_app.actions_manager.get_action_results()[-1]
 
         with get_client(asset) as client:
-            changed, _response, error = (
-                client.zia.security_policy_settings.get_whitelist()
-            )
+            changed, _response, error = client.zia.security_policy_settings.get_whitelist()
             assert error is None
             assert changed is not None
             assert all(item in changed.whitelist_urls for item in destinations)
     finally:
         with get_client(asset) as client:
             cleaned, _response, cleanup_error = (
-                client.zia.security_policy_settings.delete_urls_from_whitelist(
-                    destinations
-                )
+                client.zia.security_policy_settings.delete_urls_from_whitelist(destinations)
             )
             assert cleanup_error is None
             assert cleaned is not None
@@ -78,9 +74,7 @@ def test_allow_web_destination_live_handles_mixed_inputs_and_is_idempotent(
 
     assert first_result is not None
     assert first_result.get_status() is True, first_result.get_message()
-    assert all(
-        item in first_result.get_data()[0]["whitelistUrls"] for item in destinations
-    )
+    assert all(item in first_result.get_data()[0]["whitelistUrls"] for item in destinations)
     assert first_result.get_summary() == {
         "updated": destinations,
         "ignored": [],

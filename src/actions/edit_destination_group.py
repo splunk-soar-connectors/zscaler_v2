@@ -34,9 +34,7 @@ class EditDestinationGroupParams(Params):
     description: str | None = Param(
         description="Additional information about the destination group."
     )
-    ip_categories: str | None = Param(
-        description="Destination IP address URL categories"
-    )
+    ip_categories: str | None = Param(description="Destination IP address URL categories")
     countries: str | None = Param(
         description="Destination IP address countries. You can identify destinations based on the location of a server."
     )
@@ -55,9 +53,7 @@ class EditDestinationGroupOutput(PermissiveActionOutput):
     addresses: list[str] | None = OutputField(example_values=["192.168.1.1"])
     countries: list[str] | None = OutputField()
     description: str | None = OutputField()
-    ipCategories: list[str] | None = OutputField(
-        example_values=["TRADING_BROKARAGE_INSURANCE"]
-    )
+    ipCategories: list[str] | None = OutputField(example_values=["TRADING_BROKARAGE_INSURANCE"])
     isNonEditable: bool | None = OutputField()
     creatorContext: str | None = OutputField()
 
@@ -95,8 +91,8 @@ def edit_destination_group(
 
     try:
         with get_client(asset) as client:
-            group, group_response, group_error = (
-                client.zia.cloud_firewall.get_ip_destination_group(numeric_group_id)
+            group, group_response, group_error = client.zia.cloud_firewall.get_ip_destination_group(
+                numeric_group_id
             )
             if group_error is not None:
                 raise RuntimeError(f"Zscaler API error: {group_error}")
@@ -111,23 +107,17 @@ def edit_destination_group(
                 raw_group["name"] = params.name
             if "addresses" in supplied_edits:
                 raw_group["addresses"] = [
-                    item.strip()
-                    for item in (params.addresses or "").split(",")
-                    if item.strip()
+                    item.strip() for item in (params.addresses or "").split(",") if item.strip()
                 ]
             if params.description is not None:
                 raw_group["description"] = params.description
             if "ip_categories" in supplied_edits:
                 raw_group["ipCategories"] = [
-                    item.strip()
-                    for item in (params.ip_categories or "").split(",")
-                    if item.strip()
+                    item.strip() for item in (params.ip_categories or "").split(",") if item.strip()
                 ]
             if "countries" in supplied_edits:
                 raw_group["countries"] = [
-                    item.strip()
-                    for item in (params.countries or "").split(",")
-                    if item.strip()
+                    item.strip() for item in (params.countries or "").split(",") if item.strip()
                 ]
             if "is_non_editable" in supplied_edits:
                 raw_group["isNonEditable"] = params.is_non_editable
@@ -145,9 +135,7 @@ def edit_destination_group(
 
             raw_updated = updated_response.get_body()
             if not isinstance(raw_updated, dict):
-                raise RuntimeError(
-                    "Zscaler API returned an invalid updated destination group"
-                )
+                raise RuntimeError("Zscaler API returned an invalid updated destination group")
 
             activation, _response, activation_error = client.zia.activate.activate()
             if activation_error is not None or activation is None:

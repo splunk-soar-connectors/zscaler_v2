@@ -41,9 +41,7 @@ class LookupWebDestinationOutput(PermissiveActionOutput):
     urlClassifications: list[str] = OutputField(
         column_name="Classifications", example_values=["test WEB_SEARCH"]
     )
-    urlClassificationsWithSecurityAlert: list[str] = OutputField(
-        column_name="Security Alerts"
-    )
+    urlClassificationsWithSecurityAlert: list[str] = OutputField(column_name="Security Alerts")
     blocklisted: bool = OutputField(column_name="Blocklisted")
 
 
@@ -66,9 +64,7 @@ def lookup_web_destination(
 
     try:
         with get_client(asset) as client:
-            lookup_results, lookup_error = client.zia.url_categories.lookup(
-                destinations
-            )
+            lookup_results, lookup_error = client.zia.url_categories.lookup(destinations)
             if lookup_error is not None:
                 raise RuntimeError(f"Zscaler API error: {lookup_error}")
             settings, _response, settings_error = (
@@ -86,9 +82,7 @@ def lookup_web_destination(
                 raise RuntimeError("Zscaler API returned an invalid lookup record")
             lookup_destination = result.get("url")
             if not isinstance(lookup_destination, str):
-                raise RuntimeError(
-                    "Zscaler API returned a lookup record without a destination"
-                )
+                raise RuntimeError("Zscaler API returned a lookup record without a destination")
             rows.append(
                 LookupWebDestinationOutput(
                     destination=lookup_destination,

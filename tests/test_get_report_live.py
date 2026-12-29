@@ -38,10 +38,7 @@ def test_get_report_live_fetches_connector_fixture_report(
 
     result = connector_app.actions_manager.get_action_results()[-1]
     assert result.get_status() is True, result.get_message()
-    assert (
-        result.get_message()
-        == "Sandbox report successfully fetched for the provided MD5 hash"
-    )
+    assert result.get_message() == "Sandbox report successfully fetched for the provided MD5 hash"
     rows = result.get_data()
     assert len(rows) == 1
     full_details = rows[0]["Full Details"]

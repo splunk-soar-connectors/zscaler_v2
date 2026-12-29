@@ -70,9 +70,7 @@ class RemoveCategoryDestinationOutput(PermissiveActionOutput):
 def remove_category_destination(
     params: RemoveCategoryDestinationParams, soar: SOARClient, asset: Asset
 ) -> RemoveCategoryDestinationOutput:
-    values = [
-        item.strip() for item in (params.destinations or "").split(",") if item.strip()
-    ]
+    values = [item.strip() for item in (params.destinations or "").split(",") if item.strip()]
     parent_values = [
         item.strip()
         for item in (params.retaining_parent_category_destinations or "").split(",")
@@ -100,9 +98,7 @@ def remove_category_destination(
 
     try:
         with get_client(asset) as client:
-            category, response, error = client.zia.url_categories.get_category(
-                params.category_id
-            )
+            category, response, error = client.zia.url_categories.get_category(params.category_id)
             if error is not None:
                 raise RuntimeError(f"Zscaler API error: {error}")
             if category is None or response is None:
@@ -117,13 +113,11 @@ def remove_category_destination(
             configured_name = raw_category.get("configuredName")
             if not isinstance(configured_name, str):
                 raise RuntimeError("Zscaler API returned a category without a name")
-            updated, updated_response, error = (
-                client.zia.url_categories.delete_urls_from_category(
-                    params.category_id,
-                    configuredName=configured_name,
-                    urls=destinations,
-                    dbCategorizedUrls=parent_destinations,
-                )
+            updated, updated_response, error = client.zia.url_categories.delete_urls_from_category(
+                params.category_id,
+                configuredName=configured_name,
+                urls=destinations,
+                dbCategorizedUrls=parent_destinations,
             )
             if error is not None:
                 raise RuntimeError(f"Zscaler API error: {error}")

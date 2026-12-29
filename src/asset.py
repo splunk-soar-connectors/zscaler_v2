@@ -37,16 +37,12 @@ class Asset(BaseAsset):
         sensitive=True,
     )
     cloud: str = AssetField(
-        description=(
-            "Zscaler OneAPI cloud environment used to derive OAuth and API endpoints"
-        ),
+        description=("Zscaler OneAPI cloud environment used to derive OAuth and API endpoints"),
         default="PRODUCTION",
         required=False,
     )
     sandbox_token: str | None = AssetField(
-        description=(
-            "Optional ZIA Sandbox Submission API token required only by submit file"
-        ),
+        description=("Optional ZIA Sandbox Submission API token required only by submit file"),
         required=False,
         sensitive=True,
     )

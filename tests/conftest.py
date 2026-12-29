@@ -80,9 +80,7 @@ def live_asset_config(load_dotenv: None) -> RedactedAssetConfig:
             missing.append(env_key)
 
     if missing:
-        pytest.skip(
-            "Missing required live test environment variables: " + ", ".join(missing)
-        )
+        pytest.skip("Missing required live test environment variables: " + ", ".join(missing))
 
     for asset_key, env_key in test_config.OPTIONAL_ASSET_ENV_KEYS.items():
         if value := os.environ.get(env_key):
@@ -103,9 +101,8 @@ def sandbox_live_asset_config(
         )
         if not live_asset_config.get(asset_key)
     ]
-    assert not missing, (
-        "Missing required Sandbox live test environment variables: "
-        + ", ".join(missing)
+    assert not missing, "Missing required Sandbox live test environment variables: " + ", ".join(
+        missing
     )
     return live_asset_config
 
@@ -193,24 +190,20 @@ def managed_zia_test_identity(
             }
         finally:
             if user_id is not None:
-                _result, _response, error = client.zia.user_management.delete_user(
-                    str(user_id)
-                )
+                _result, _response, error = client.zia.user_management.delete_user(str(user_id))
                 if error is not None:
                     cleanup_errors.append(f"user {user_id}: {error}")
 
             for group_id in (target_group_id, base_group_id):
                 if group_id is None:
                     continue
-                _result, _response, error = client.zia.user_management.delete_group(
-                    group_id
-                )
+                _result, _response, error = client.zia.user_management.delete_group(group_id)
                 if error is not None:
                     cleanup_errors.append(f"group {group_id}: {error}")
 
             if department_id is not None:
-                _result, _response, error = (
-                    client.zia.user_management.delete_department(department_id)
+                _result, _response, error = client.zia.user_management.delete_department(
+                    department_id
                 )
                 if error is not None:
                     cleanup_errors.append(f"department {department_id}: {error}")

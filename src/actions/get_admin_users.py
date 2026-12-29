@@ -28,9 +28,7 @@ _MAX_PAGE_SIZE = 1000
 
 
 class GetAdminUsersParams(Params):
-    limit: float | None = Param(
-        description="Maximum number of records to fetch", default=1000
-    )
+    limit: float | None = Param(description="Maximum number of records to fetch", default=1000)
 
 
 class AdminscopescopeentitiesOutput(ActionOutput):
@@ -103,11 +101,7 @@ class GetAdminUsersSummary(ActionOutput):
 def get_admin_users(
     params: GetAdminUsersParams, soar: SOARClient, asset: Asset
 ) -> list[GetAdminUsersOutput]:
-    if (
-        params.limit is None
-        or not float(params.limit).is_integer()
-        or params.limit <= 0
-    ):
+    if params.limit is None or not float(params.limit).is_integer() or params.limit <= 0:
         message = "Limit must be a positive integer."
         soar.set_message(message)
         raise ActionFailure(message)
@@ -132,16 +126,12 @@ def get_admin_users(
 
                 page_admins = response.get_results()
                 if not isinstance(page_admins, list):
-                    raise RuntimeError(
-                        "Zscaler API returned an invalid admin users list"
-                    )
+                    raise RuntimeError("Zscaler API returned an invalid admin users list")
                 if not page_admins:
                     break
                 for admin in page_admins:
                     if not isinstance(admin, dict):
-                        raise RuntimeError(
-                            "Zscaler API returned an invalid admin user record"
-                        )
+                        raise RuntimeError("Zscaler API returned an invalid admin user record")
                     raw_admins.append(admin)
                 remaining -= len(page_admins)
                 page += 1

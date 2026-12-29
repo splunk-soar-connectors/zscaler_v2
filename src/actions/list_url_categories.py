@@ -26,8 +26,7 @@ logger = getLogger()
 class ListUrlCategoriesParams(Params):
     get_ids_and_names_only: bool | None = Param(
         description=(
-            "Return only category IDs and configured names instead of complete "
-            "category records"
+            "Return only category IDs and configured names instead of complete category records"
         ),
         primary=True,
         default=False,
@@ -87,9 +86,7 @@ def list_url_categories(
             row_data = category
             if params.get_ids_and_names_only:
                 row_data = {
-                    key: category[key]
-                    for key in ("id", "configuredName")
-                    if key in category
+                    key: category[key] for key in ("id", "configuredName") if key in category
                 }
             rows.append(ListUrlCategoriesOutput(**row_data))
     except Exception as exc:

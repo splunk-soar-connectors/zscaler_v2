@@ -88,18 +88,16 @@ def remove_user_from_group(
 
             user_update = user.request_format()
             user_update.pop("password", None)
-            updated, updated_response, update_error = (
-                client.zia.user_management.update_user(
-                    str(user_id),
-                    **{
-                        **user_update,
-                        "groups": [
-                            existing.request_format()
-                            for existing in user.groups
-                            if existing.id != group_id
-                        ],
-                    },
-                )
+            updated, updated_response, update_error = client.zia.user_management.update_user(
+                str(user_id),
+                **{
+                    **user_update,
+                    "groups": [
+                        existing.request_format()
+                        for existing in user.groups
+                        if existing.id != group_id
+                    ],
+                },
             )
             if update_error is not None:
                 raise RuntimeError(f"Zscaler API error: {update_error}")

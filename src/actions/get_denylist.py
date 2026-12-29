@@ -33,9 +33,7 @@ _REGEX_TIMEOUT_SECONDS = 5.0
 def _matches_query(pattern: regex.Pattern[str], value: str, *, deadline: float) -> bool:
     remaining = deadline - time.monotonic()
     if remaining <= 0:
-        raise RuntimeError(
-            "Denylist regular expression exceeded the 5-second evaluation limit"
-        )
+        raise RuntimeError("Denylist regular expression exceeded the 5-second evaluation limit")
     try:
         return pattern.fullmatch(value, timeout=remaining) is not None
     except TimeoutError as exc:
@@ -72,14 +70,10 @@ def get_denylist(
 ) -> list[GetDenylistOutput]:
     try:
         query_pattern = regex.compile(params.query) if params.query else None
-        query_deadline = (
-            time.monotonic() + _REGEX_TIMEOUT_SECONDS if query_pattern else None
-        )
+        query_deadline = time.monotonic() + _REGEX_TIMEOUT_SECONDS if query_pattern else None
 
         with get_client(asset) as client:
-            settings, _response, error = (
-                client.zia.security_policy_settings.get_blacklist()
-            )
+            settings, _response, error = client.zia.security_policy_settings.get_blacklist()
             if error is not None:
                 raise RuntimeError(f"Zscaler API error: {error}")
 
@@ -101,9 +95,7 @@ def get_denylist(
             if (
                 query_pattern
                 and query_deadline is not None
-                and not _matches_query(
-                    query_pattern, blocked_value, deadline=query_deadline
-                )
+                and not _matches_query(query_pattern, blocked_value, deadline=query_deadline)
             ):
                 continue
             rows.append(GetDenylistOutput(url=blocked_value))

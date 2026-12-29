@@ -27,9 +27,7 @@ _MAX_PAGE_SIZE = 1000
 
 class GetDepartmentsParams(Params):
     name: str | None = Param(description="Filter by department name", primary=True)
-    page: float | None = Param(
-        description="Page number, starting at 1", primary=True, default=1
-    )
+    page: float | None = Param(description="Page number, starting at 1", primary=True, default=1)
     page_size: float | None = Param(
         description="Number of departments per page, from 1 to 1000",
         primary=True,
@@ -99,9 +97,7 @@ def get_departments(
                 department.get("name"), str
             ):
                 raise RuntimeError("Zscaler API returned an invalid department record")
-            if "isNonEditable" in department and not isinstance(
-                department["isNonEditable"], bool
-            ):
+            if "isNonEditable" in department and not isinstance(department["isNonEditable"], bool):
                 raise RuntimeError("Zscaler API returned an invalid department record")
             rows.append(GetDepartmentsOutput(**department))
     except Exception as exc:

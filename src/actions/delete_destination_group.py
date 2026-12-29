@@ -41,9 +41,7 @@ class DeleteDestinationGroupSummary(ActionOutput):
 def delete_destination_group(
     params: DeleteDestinationGroupParams, soar: SOARClient, asset: Asset
 ) -> list[DeleteDestinationGroupOutput]:
-    group_ids = [
-        item.strip() for item in params.ip_group_ids.split(",") if item.strip()
-    ]
+    group_ids = [item.strip() for item in params.ip_group_ids.split(",") if item.strip()]
     if not group_ids:
         message = "Delete destination group failed: provide at least one ip_group_id"
         soar.set_message(message)
@@ -75,13 +73,9 @@ def delete_destination_group(
         failed_group_id: str | None = None
         delete_error: object | None = None
         with get_client(asset) as client:
-            for group_id, numeric_group_id in zip(
-                group_ids, numeric_group_ids, strict=True
-            ):
-                _deleted, _response, error = (
-                    client.zia.cloud_firewall.delete_ip_destination_group(
-                        numeric_group_id
-                    )
+            for group_id, numeric_group_id in zip(group_ids, numeric_group_ids, strict=True):
+                _deleted, _response, error = client.zia.cloud_firewall.delete_ip_destination_group(
+                    numeric_group_id
                 )
                 if error is not None:
                     failed_group_id = group_id
@@ -92,13 +86,10 @@ def delete_destination_group(
             if rows:
                 activation, _response, activation_error = client.zia.activate.activate()
                 if activation_error is not None or activation is None:
-                    detail = (
-                        activation_error or "Zscaler API returned no activation data"
-                    )
+                    detail = activation_error or "Zscaler API returned no activation data"
                     deleted = ", ".join(row.ip_group_id for row in rows)
                     failed_deletion = (
-                        f" Deletion also failed for ID {failed_group_id}: "
-                        f"{delete_error}."
+                        f" Deletion also failed for ID {failed_group_id}: {delete_error}."
                         if failed_group_id is not None
                         else ""
                     )
@@ -121,8 +112,6 @@ def delete_destination_group(
         soar.set_message(message)
         raise ActionFailure(message) from exc
 
-    soar.set_summary(
-        DeleteDestinationGroupSummary(deleted_destination_groups=len(rows))
-    )
+    soar.set_summary(DeleteDestinationGroupSummary(deleted_destination_groups=len(rows)))
     soar.set_message("Destination groups deleted")
     return rows

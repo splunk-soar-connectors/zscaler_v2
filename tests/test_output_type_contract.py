@@ -38,9 +38,7 @@ from src.actions.update_user import (
 def _outputs_by_action() -> dict[str, dict[str, dict[str, object]]]:
     app = create_zscaler_soar_connector_app()
     return {
-        action.identifier: {
-            output["data_path"]: output for output in action.model_dump()["output"]
-        }
+        action.identifier: {output["data_path"]: output for output in action.model_dump()["output"]}
         for action in app.actions_manager.get_actions_meta_list()
     }
 
@@ -80,18 +78,12 @@ def test_collection_outputs_use_wildcard_datapaths() -> None:
 def test_echoed_parameters_keep_numeric_and_boolean_types() -> None:
     outputs = _outputs_by_action()
 
+    assert outputs["get_departments"]["action_result.parameter.page"]["data_type"] == "numeric"
+    assert outputs["get_departments"]["action_result.parameter.page_size"]["data_type"] == "numeric"
     assert (
-        outputs["get_departments"]["action_result.parameter.page"]["data_type"]
-        == "numeric"
-    )
-    assert (
-        outputs["get_departments"]["action_result.parameter.page_size"]["data_type"]
-        == "numeric"
-    )
-    assert (
-        outputs["list_url_categories"][
-            "action_result.parameter.get_ids_and_names_only"
-        ]["data_type"]
+        outputs["list_url_categories"]["action_result.parameter.get_ids_and_names_only"][
+            "data_type"
+        ]
         == "boolean"
     )
 

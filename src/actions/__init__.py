@@ -310,9 +310,7 @@ def register_actions(app: App) -> App:
     )
 
     make_request_action = app.make_request()(make_request)
-    make_request_action.meta.description = (
-        "Send an authenticated request to a ZIA OneAPI endpoint"
-    )
+    make_request_action.meta.description = "Send an authenticated request to a ZIA OneAPI endpoint"
     make_request_action.meta.verbose = (
         "Sends an authenticated request using the asset's Zscaler OneAPI OAuth "
         "credentials. Provide a relative /zia/api/v1 path; full URLs and Sandbox "

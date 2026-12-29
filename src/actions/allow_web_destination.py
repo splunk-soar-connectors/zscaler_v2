@@ -26,18 +26,14 @@ logger = getLogger()
 
 class AllowWebDestinationParams(Params):
     destinations: str = Param(
-        description=(
-            "A comma-separated list of URLs, domains, IPv4 addresses, or IPv6 addresses"
-        ),
+        description=("A comma-separated list of URLs, domains, IPv4 addresses, or IPv6 addresses"),
         primary=True,
         allow_list=True,
     )
 
 
 class AllowWebDestinationOutput(PermissiveActionOutput):
-    whitelistUrls: list[str] = OutputField(
-        example_values=["test example.com", "test 192.0.2.10"]
-    )
+    whitelistUrls: list[str] = OutputField(example_values=["test example.com", "test 192.0.2.10"])
 
 
 class AllowWebDestinationSummary(PermissiveActionOutput):
@@ -69,9 +65,7 @@ def allow_web_destination(
 
     try:
         with get_client(asset) as client:
-            settings, _response, error = (
-                client.zia.security_policy_settings.get_whitelist()
-            )
+            settings, _response, error = client.zia.security_policy_settings.get_whitelist()
             if error is not None:
                 raise RuntimeError(f"Zscaler API error: {error}")
             if settings is None:
@@ -87,9 +81,7 @@ def allow_web_destination(
                 return []
 
             changed, changed_response, change_error = (
-                client.zia.security_policy_settings.replace_whitelist(
-                    [*existing, *updated]
-                )
+                client.zia.security_policy_settings.replace_whitelist([*existing, *updated])
             )
             if change_error is not None:
                 raise RuntimeError(f"Zscaler API error: {change_error}")
@@ -101,9 +93,7 @@ def allow_web_destination(
                 raise RuntimeError("Zscaler API returned an invalid updated allowlist")
             row = AllowWebDestinationOutput(**raw_result)
 
-            activation, _activation_response, activation_error = (
-                client.zia.activate.activate()
-            )
+            activation, _activation_response, activation_error = client.zia.activate.activate()
             if activation_error is not None or activation is None:
                 detail = activation_error or "Zscaler API returned no activation data"
                 raise RuntimeError(

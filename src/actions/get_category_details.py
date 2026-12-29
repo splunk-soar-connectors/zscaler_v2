@@ -70,9 +70,7 @@ def get_category_details(
     params: GetCategoryDetailsParams, soar: SOARClient, asset: Asset
 ) -> list[GetCategoryDetailsOutput]:
     category_ids = [
-        category_id.strip()
-        for category_id in params.category_ids.split(",")
-        if category_id.strip()
+        category_id.strip() for category_id in params.category_ids.split(",") if category_id.strip()
     ]
     if not category_ids:
         message = "Provide at least one category ID."
@@ -83,9 +81,7 @@ def get_category_details(
         rows: list[GetCategoryDetailsOutput] = []
         with get_client(asset) as client:
             for category_id in category_ids:
-                category, response, error = client.zia.url_categories.get_category(
-                    category_id
-                )
+                category, response, error = client.zia.url_categories.get_category(category_id)
                 if error is not None:
                     raise RuntimeError(f"Zscaler API error: {error}")
                 if category is None or response is None:

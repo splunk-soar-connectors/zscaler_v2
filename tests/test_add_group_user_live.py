@@ -35,8 +35,8 @@ def test_add_group_user_live_updates_user_and_preserves_contract(
         user, _response, user_error = client.zia.user_management.get_user(user_id)
         assert user_error is None
         assert user is not None
-        target_group, group_response, group_error = (
-            client.zia.user_management.get_group(str(group_id))
+        target_group, group_response, group_error = client.zia.user_management.get_group(
+            str(group_id)
         )
         assert group_error is None
         assert target_group is not None
@@ -88,7 +88,5 @@ def test_add_group_user_live_updates_user_and_preserves_contract(
     assert idempotent_result.get_status() is True, idempotent_result.get_message()
     assert idempotent_result.get_message() == "User already in group"
     assert idempotent_result.get_data()[0]["id"] == user_id
-    assert group_id in [
-        group["id"] for group in idempotent_result.get_data()[0]["groups"]
-    ]
+    assert group_id in [group["id"] for group in idempotent_result.get_data()[0]["groups"]]
     assert idempotent_result.get_summary() == {}

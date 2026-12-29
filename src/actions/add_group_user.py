@@ -94,9 +94,7 @@ def add_user_to_group(
 
     try:
         with get_client(asset) as client:
-            user, user_response, user_error = client.zia.user_management.get_user(
-                user_id
-            )
+            user, user_response, user_error = client.zia.user_management.get_user(user_id)
             if user_error is not None:
                 raise RuntimeError(f"Zscaler API error: {user_error}")
             if user is None or user_response is None:
@@ -106,9 +104,7 @@ def add_user_to_group(
             if not isinstance(raw_user, dict):
                 raise RuntimeError("Zscaler API returned an invalid user")
 
-            group, group_response, group_error = client.zia.user_management.get_group(
-                str(group_id)
-            )
+            group, group_response, group_error = client.zia.user_management.get_group(str(group_id))
             if group_error is not None:
                 raise RuntimeError(f"Zscaler API error: {group_error}")
             if group is None or group_response is None:
@@ -120,11 +116,9 @@ def add_user_to_group(
                 return AddGroupUserOutput(**raw_user)
 
             _require_visible_user_name(user.name)
-            updated_user, updated_response, update_error = (
-                client.zia.user_management.update_user(
-                    str(user_id),
-                    **_user_update_payload(user, group),
-                )
+            updated_user, updated_response, update_error = client.zia.user_management.update_user(
+                str(user_id),
+                **_user_update_payload(user, group),
             )
             if update_error is not None:
                 raise RuntimeError(f"Zscaler API error: {update_error}")

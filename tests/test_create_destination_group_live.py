@@ -51,8 +51,8 @@ def test_create_destination_group_live_creates_activates_and_cleans_up(
 
         assert isinstance(group_id, int)
         with get_client(asset) as client:
-            _group, response, get_error = (
-                client.zia.cloud_firewall.get_ip_destination_group(group_id)
+            _group, response, get_error = client.zia.cloud_firewall.get_ip_destination_group(
+                group_id
             )
             assert get_error is None
             assert response is not None
@@ -69,11 +69,7 @@ def test_create_destination_group_live_creates_activates_and_cleans_up(
                 )
                 assert list_error is None
                 matching_group = next(
-                    (
-                        group
-                        for group in groups or []
-                        if group.as_dict().get("name") == group_name
-                    ),
+                    (group for group in groups or [] if group.as_dict().get("name") == group_name),
                     None,
                 )
                 if matching_group is not None:
@@ -174,9 +170,7 @@ def test_create_destination_group_live_supports_all_non_ip_types(
         assert other_row["ipCategories"] == [custom_category_id]
     finally:
         with get_client(asset) as client:
-            groups, response, error = (
-                client.zia.cloud_firewall.list_ip_destination_groups()
-            )
+            groups, response, error = client.zia.cloud_firewall.list_ip_destination_groups()
             assert error is None
             assert groups is not None
             assert response is not None

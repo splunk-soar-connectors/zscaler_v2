@@ -36,6 +36,4 @@ def test_lookup_web_destination_live_preserves_arrays_and_normalizes_protocol(
     assert {row["destination"] for row in rows} == {"example.com", "8.8.8.8"}
     assert all(isinstance(row["blocklisted"], bool) for row in rows)
     assert all(isinstance(row["urlClassifications"], list) for row in rows)
-    assert all(
-        isinstance(row["urlClassificationsWithSecurityAlert"], list) for row in rows
-    )
+    assert all(isinstance(row["urlClassificationsWithSecurityAlert"], list) for row in rows)

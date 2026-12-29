@@ -31,9 +31,7 @@ def test_list_destination_groups_rejects_invalid_ids(
         result = connector_app.actions_manager.get_action_results()[-1]
 
         assert result.get_status() is False
-        assert "Destination group IDs must be positive integers." in (
-            result.get_message()
-        )
+        assert "Destination group IDs must be positive integers." in (result.get_message())
 
 
 def test_list_destination_groups_live_supports_full_and_lite_id_queries(

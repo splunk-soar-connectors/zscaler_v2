@@ -163,8 +163,6 @@ def test_make_request_uses_canonical_metadata_and_asset_lock() -> None:
     assert action.action == "make request"
     assert action.read_only is False
     assert serialized["lock"] == {"enabled": True, "concurrency": False}
-    outputs = {
-        output["data_path"]: output["data_type"] for output in serialized["output"]
-    }
+    outputs = {output["data_path"]: output["data_type"] for output in serialized["output"]}
     assert outputs["action_result.data.*.status_code"] == "numeric"
     assert outputs["action_result.data.*.response_body"] == "string"

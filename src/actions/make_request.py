@@ -23,9 +23,7 @@ from soar_sdk.params import MakeRequestParams, Param
 from ..asset import Asset
 from ..zscaler_client import DEFAULT_REQUEST_TIMEOUT, get_client
 
-_ALLOWED_METHODS = frozenset(
-    {"GET", "POST", "PUT", "DELETE", "PATCH", "HEAD", "OPTIONS"}
-)
+_ALLOWED_METHODS = frozenset({"GET", "POST", "PUT", "DELETE", "PATCH", "HEAD", "OPTIONS"})
 _PROTECTED_HEADERS = frozenset(
     {
         "authorization",
@@ -63,9 +61,7 @@ def _parse_headers(value: str | None) -> dict[str, str]:
     parsed = _load_json(value, "headers")
     if not isinstance(parsed, dict):
         raise ValueError("headers must be a JSON object")
-    if not all(
-        isinstance(key, str) and isinstance(item, str) for key, item in parsed.items()
-    ):
+    if not all(isinstance(key, str) and isinstance(item, str) for key, item in parsed.items()):
         raise ValueError("headers must contain only string keys and string values")
 
     protected = sorted(key for key in parsed if key.casefold() in _PROTECTED_HEADERS)
@@ -102,13 +98,10 @@ def _parse_query_parameters(value: str | None) -> dict[str, Any]:
     if not all(isinstance(key, str) for key in parsed):
         raise ValueError("query_parameters must contain only string keys")
 
-    protected = sorted(
-        key for key in parsed if key.casefold() in _PROTECTED_QUERY_PARAMETERS
-    )
+    protected = sorted(key for key in parsed if key.casefold() in _PROTECTED_QUERY_PARAMETERS)
     if protected:
         raise ValueError(
-            "query_parameters cannot contain credential parameter(s): "
-            + ", ".join(protected)
+            "query_parameters cannot contain credential parameter(s): " + ", ".join(protected)
         )
     return parsed
 
@@ -130,9 +123,7 @@ class ZscalerMakeRequestParams(MakeRequestParams):
     timeout: int = Param(
         required=False,
         default=DEFAULT_REQUEST_TIMEOUT,
-        description=(
-            "Request timeout in seconds. Must be between 1 and 240. Default is 240."
-        ),
+        description=("Request timeout in seconds. Must be between 1 and 240. Default is 240."),
     )
     verify_ssl: bool = Param(
         required=False,
@@ -172,9 +163,7 @@ class ZscalerMakeRequestParams(MakeRequestParams):
         if any(segment in {".", ".."} for segment in decoded_endpoint.split("/")):
             raise ValueError("endpoint cannot contain path traversal segments")
 
-        if endpoint != _ZIA_API_PREFIX and not endpoint.startswith(
-            f"{_ZIA_API_PREFIX}/"
-        ):
+        if endpoint != _ZIA_API_PREFIX and not endpoint.startswith(f"{_ZIA_API_PREFIX}/"):
             raise ValueError("endpoint must target /zia/api/v1")
         return endpoint
 
@@ -200,9 +189,7 @@ class ZscalerMakeRequestParams(MakeRequestParams):
     @classmethod
     def validate_timeout(cls, value: int) -> int:
         if not 1 <= value <= DEFAULT_REQUEST_TIMEOUT:
-            raise ValueError(
-                f"timeout must be between 1 and {DEFAULT_REQUEST_TIMEOUT} seconds"
-            )
+            raise ValueError(f"timeout must be between 1 and {DEFAULT_REQUEST_TIMEOUT} seconds")
         return value
 
     @field_validator("verify_ssl")
@@ -242,9 +229,7 @@ def make_request(params: ZscalerMakeRequestParams, asset: Asset) -> MakeRequestO
             if body is None:
                 request.pop("json", None)
 
-            response, response_error = executor.execute(
-                request, return_raw_response=True
-            )
+            response, response_error = executor.execute(request, return_raw_response=True)
             if response_error is not None:
                 raise RuntimeError(f"Zscaler API error: {response_error}")
             if response is None:

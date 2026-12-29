@@ -31,9 +31,7 @@ class GetGroupsParams(Params):
     search: str | None = Param(
         description="The search string used to match against a group's name or comments attributes"
     )
-    limit: float | None = Param(
-        description="Maximum number of records to fetch", default=1000
-    )
+    limit: float | None = Param(description="Maximum number of records to fetch", default=1000)
 
 
 class GetGroupsOutput(ActionOutput):
@@ -60,14 +58,8 @@ class GetGroupsSummary(ActionOutput):
     total_groups: int = OutputField(example_values=[4])
 
 
-def get_groups(
-    params: GetGroupsParams, soar: SOARClient, asset: Asset
-) -> list[GetGroupsOutput]:
-    if (
-        params.limit is None
-        or not float(params.limit).is_integer()
-        or params.limit <= 0
-    ):
+def get_groups(params: GetGroupsParams, soar: SOARClient, asset: Asset) -> list[GetGroupsOutput]:
+    if params.limit is None or not float(params.limit).is_integer() or params.limit <= 0:
         message = "Limit must be a positive integer."
         soar.set_message(message)
         raise ActionFailure(message)
@@ -86,9 +78,7 @@ def get_groups(
                 if params.search:
                     query_params["search"] = params.search
 
-                _groups, response, error = client.zia.user_management.list_groups(
-                    query_params
-                )
+                _groups, response, error = client.zia.user_management.list_groups(query_params)
                 if error is not None:
                     raise RuntimeError(f"Zscaler API error: {error}")
                 if response is None:
@@ -102,9 +92,7 @@ def get_groups(
 
                 for group in page_groups:
                     if not isinstance(group, dict):
-                        raise RuntimeError(
-                            "Zscaler API returned an invalid group record"
-                        )
+                        raise RuntimeError("Zscaler API returned an invalid group record")
                     raw_groups.append(group)
 
                 remaining -= len(page_groups)
@@ -112,15 +100,11 @@ def get_groups(
 
         rows: list[GetGroupsOutput] = []
         for group in raw_groups[:limit]:
-            if not isinstance(group.get("id"), int) or not isinstance(
-                group.get("name"), str
-            ):
+            if not isinstance(group.get("id"), int) or not isinstance(group.get("name"), str):
                 raise RuntimeError("Zscaler API returned an invalid group record")
             if "comments" in group and not isinstance(group["comments"], str):
                 raise RuntimeError("Zscaler API returned an invalid group record")
-            if "isNonEditable" in group and not isinstance(
-                group["isNonEditable"], bool
-            ):
+            if "isNonEditable" in group and not isinstance(group["isNonEditable"], bool):
                 raise RuntimeError("Zscaler API returned an invalid group record")
             rows.append(GetGroupsOutput(**group))
     except Exception as exc:

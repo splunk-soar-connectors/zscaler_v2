@@ -30,9 +30,7 @@ _SUCCESS_MESSAGE = "Sandbox report successfully fetched for the provided MD5 has
 
 
 class GetReportParams(Params):
-    file_hash: str = Param(
-        description="The MD5 file hash", primary=True, cef_types=["md5"]
-    )
+    file_hash: str = Param(description="The MD5 file hash", primary=True, cef_types=["md5"])
 
 
 class ClassificationOutput(ActionOutput):
@@ -62,9 +60,7 @@ class FilepropertiesOutput(ActionOutput):
     )
     Sha256: str | None = OutputField(
         cef_types=["sha256"],
-        example_values=[
-            "test 0e7fd4dde827a7f0bda82bbfbce4b92a551d0cd296f72e936b8968310d2181cd"
-        ],
+        example_values=["test 0e7fd4dde827a7f0bda82bbfbce4b92a551d0cd296f72e936b8968310d2181cd"],
     )
 
 
@@ -87,9 +83,7 @@ class SystemsummaryOutput(ActionOutput):
     Signature: str | None = OutputField(
         example_values=["test Binary contains paths to development resources"]
     )
-    SignatureSources: str | None = OutputField(
-        example_values=["test no activity detected"]
-    )
+    SignatureSources: str | None = OutputField(example_values=["test no activity detected"])
 
 
 class FullDetailsOutput(ActionOutput):
@@ -107,10 +101,7 @@ class GetReportOutput(PermissiveActionOutput):
 def _unknown_report_message(raw_report: dict[str, object]) -> str | None:
     """Return the API's unknown-report message when present."""
     full_details = raw_report.get("Full Details")
-    if (
-        isinstance(full_details, str)
-        and _UNKNOWN_MD5_MESSAGE.casefold() in full_details.casefold()
-    ):
+    if isinstance(full_details, str) and _UNKNOWN_MD5_MESSAGE.casefold() in full_details.casefold():
         return full_details
     if isinstance(full_details, dict):
         summary = full_details.get("Summary")
@@ -120,9 +111,7 @@ def _unknown_report_message(raw_report: dict[str, object]) -> str | None:
     return None
 
 
-def get_report(
-    params: GetReportParams, soar: SOARClient, asset: Asset
-) -> GetReportOutput:
+def get_report(params: GetReportParams, soar: SOARClient, asset: Asset) -> GetReportOutput:
     if _MD5_PATTERN.fullmatch(params.file_hash) is None:
         message = "Invalid MD5 hash"
         soar.set_message(message)

@@ -39,9 +39,7 @@ class SubmitFileParams(Params):
         cef_types=["vault id", "sha1"],
     )
     force: bool | None = Param(
-        description=(
-            "Submit the file even if antivirus finds an existing malicious verdict"
-        )
+        description=("Submit the file even if antivirus finds an existing malicious verdict")
     )
 
 
@@ -55,15 +53,11 @@ class SubmitFileOutput(PermissiveActionOutput):
     message: str | None = OutputField(
         example_values=["test /submit response OK"], column_name="Message"
     )
-    fileType: str | None = OutputField(
-        example_values=["test zip"], column_name="File Type"
-    )
+    fileType: str | None = OutputField(example_values=["test zip"], column_name="File Type")
     virusName: str | None = OutputField(
         example_values=["test EICAR_Test_File"], column_name="Virus Name"
     )
-    virusType: str | None = OutputField(
-        example_values=["test Virus"], column_name="Virus Type"
-    )
+    virusType: str | None = OutputField(example_values=["test Virus"], column_name="Virus Type")
     sandboxSubmission: str | None = OutputField(
         example_values=["test Virus"], column_name="Sandbox Submission"
     )
@@ -102,9 +96,7 @@ def _select_vault_attachment(
     return min(attachments, key=lambda attachment: attachment.id)
 
 
-def submit_file(
-    params: SubmitFileParams, soar: SOARClient, asset: Asset
-) -> SubmitFileOutput:
+def submit_file(params: SubmitFileParams, soar: SOARClient, asset: Asset) -> SubmitFileOutput:
     if not asset.sandbox_token:
         message = "Sandbox API token is required to submit a file"
         soar.set_message(message)
@@ -118,9 +110,7 @@ def submit_file(
         try:
             attachments = soar.vault.get_attachment(vault_id=params.vault_id)
         except SoarAPIError as exc:
-            raise RuntimeError(
-                "Vault file could not be found with the supplied vault ID"
-            ) from exc
+            raise RuntimeError("Vault file could not be found with the supplied vault ID") from exc
         attachment = _select_vault_attachment(attachments)
         with get_client(asset) as client:
             submission, response, error = client.zia.sandbox.submit_file(
@@ -139,9 +129,7 @@ def submit_file(
             code = raw_submission.get("code")
             if code != 200:
                 detail = raw_submission.get("message") or "unknown error"
-                raise RuntimeError(
-                    f"Zscaler Sandbox returned status code {code}: {detail}"
-                )
+                raise RuntimeError(f"Zscaler Sandbox returned status code {code}: {detail}")
     except ActionFailure:
         raise
     except Exception as exc:

@@ -54,9 +54,7 @@ def test_block_web_destination_live_handles_mixed_inputs_and_is_idempotent(
             results.append(connector_app.actions_manager.get_action_results()[-1])
 
         with get_client(asset) as client:
-            changed, _response, error = (
-                client.zia.security_policy_settings.get_blacklist()
-            )
+            changed, _response, error = client.zia.security_policy_settings.get_blacklist()
             assert error is None
             assert changed is not None
             assert _TEST_URL in changed.blacklist_urls

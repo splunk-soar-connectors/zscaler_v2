@@ -54,9 +54,7 @@ def test_remove_group_user_live_removes_is_idempotent_and_restores(
         user, _response, get_error = client.zia.user_management.get_user(user_id)
         assert get_error is None
         assert user is not None
-        group, _response, group_error = client.zia.user_management.get_group(
-            str(group_id)
-        )
+        group, _response, group_error = client.zia.user_management.get_group(str(group_id))
         assert group_error is None
         assert group is not None
         original_user = {
@@ -102,9 +100,7 @@ def test_remove_group_user_live_removes_is_idempotent_and_restores(
     assert first_result.get_status() is True, first_result.get_message()
     assert first_result.get_message() == "User removed from group"
     assert first_result.get_data()[0]["id"] == user_id
-    assert group_id not in [
-        group["id"] for group in first_result.get_data()[0]["groups"]
-    ]
+    assert group_id not in [group["id"] for group in first_result.get_data()[0]["groups"]]
     assert first_result.get_summary() == {}
 
     assert second_result is not None

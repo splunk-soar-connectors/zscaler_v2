@@ -41,9 +41,7 @@ class RemoveBlockedWebDestinationSummary(PermissiveActionOutput):
     updated: list[str] = OutputField(example_values=["test 192.0.2.10"])
 
 
-def _summary(
-    updated: list[str], ignored: list[str]
-) -> RemoveBlockedWebDestinationSummary:
+def _summary(updated: list[str], ignored: list[str]) -> RemoveBlockedWebDestinationSummary:
     return RemoveBlockedWebDestinationSummary(updated=updated, ignored=ignored)
 
 
@@ -66,9 +64,7 @@ def remove_blocked_web_destination(
 
     try:
         with get_client(asset) as client:
-            settings, _response, error = (
-                client.zia.security_policy_settings.get_blacklist()
-            )
+            settings, _response, error = client.zia.security_policy_settings.get_blacklist()
             if error is not None:
                 raise RuntimeError(f"Zscaler API error: {error}")
             if settings is None:

@@ -50,9 +50,7 @@ class CreateDestinationGroupParams(Params):
     description: str | None = Param(
         description="Additional information about the destination group."
     )
-    ip_categories: str | None = Param(
-        description="Destination IP address URL categories"
-    )
+    ip_categories: str | None = Param(description="Destination IP address URL categories")
     countries: str | None = Param(
         description="Destination IP address countries. You can identify destinations based on the location of a server."
     )
@@ -67,9 +65,7 @@ class CreateDestinationGroupOutput(PermissiveActionOutput):
     addresses: list[str] | None = OutputField(example_values=["192.168.1.1"])
     countries: list[str] | None = OutputField()
     description: str | None = OutputField()
-    ipCategories: list[str] | None = OutputField(
-        example_values=["TRADING_BROKARAGE_INSURANCE"]
-    )
+    ipCategories: list[str] | None = OutputField(example_values=["TRADING_BROKARAGE_INSURANCE"])
     isNonEditable: bool | None = OutputField()
     creatorContext: str | None = OutputField()
 
@@ -97,9 +93,7 @@ def create_destination_group(
 
     try:
         with get_client(asset) as client:
-            created, response, error = (
-                client.zia.cloud_firewall.add_ip_destination_group(**data)
-            )
+            created, response, error = client.zia.cloud_firewall.add_ip_destination_group(**data)
             if error is not None:
                 raise RuntimeError(f"Zscaler API error: {error}")
             if created is None or response is None:

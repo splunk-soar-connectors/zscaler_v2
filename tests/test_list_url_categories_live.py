@@ -36,9 +36,7 @@ def test_list_url_categories_live_returns_full_oneapi_response(
     assert rows
     assert all(isinstance(row["id"], str) for row in rows)
     assert any(
-        isinstance(row.get("dbCategorizedUrls"), list)
-        for row in rows
-        if "dbCategorizedUrls" in row
+        isinstance(row.get("dbCategorizedUrls"), list) for row in rows if "dbCategorizedUrls" in row
     )
     assert result.get_summary() == {"total_url_categories": len(rows)}
 

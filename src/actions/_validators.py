@@ -25,13 +25,9 @@ def validate_web_destination(value: str) -> str:
     if not normalized_value:
         raise ValueError("Web destination cannot be empty")
     if any(character.isspace() for character in normalized_value):
-        raise ValueError(
-            f"Web destination cannot contain whitespace: {normalized_value}"
-        )
+        raise ValueError(f"Web destination cannot contain whitespace: {normalized_value}")
     if len(normalized_value) > 1024:
-        raise ValueError(
-            "Max allowed length for each web destination is 1024 characters"
-        )
+        raise ValueError("Max allowed length for each web destination is 1024 characters")
 
     try:
         ipaddress.ip_address(normalized_value)

@@ -73,8 +73,7 @@ def test_sandbox_submission_api_accepts_connector_fixture(
         ) from None
 
     assert error is None, (
-        "Sandbox token-authenticated submission probe failed: "
-        f"{_redact_sandbox_token(error)}"
+        f"Sandbox token-authenticated submission probe failed: {_redact_sandbox_token(error)}"
     )
     assert response is not None, "Sandbox submission probe returned no response"
     raw_submission = response.get_body()
@@ -105,8 +104,7 @@ def test_sandbox_report_api_returns_fixture_report(
             )
     except Exception as exc:
         raise AssertionError(
-            "OneAPI Sandbox report probe raised "
-            f"{_sanitize_probe_exception(exc, asset)}"
+            f"OneAPI Sandbox report probe raised {_sanitize_probe_exception(exc, asset)}"
         ) from None
 
     assert error is None, f"OneAPI Sandbox report probe failed: {error}"
@@ -117,8 +115,7 @@ def test_sandbox_report_api_returns_fixture_report(
     )
     full_details = raw_report.get("Full Details")
     assert isinstance(full_details, dict), (
-        "OneAPI Sandbox report is unavailable for the connector fixture: "
-        f"{full_details}"
+        f"OneAPI Sandbox report is unavailable for the connector fixture: {full_details}"
     )
     file_properties = full_details.get("FileProperties")
     assert isinstance(file_properties, dict)

@@ -34,14 +34,10 @@ class GetAllowlistSummary(ActionOutput):
     total_allowlist_items: int = OutputField(example_values=[10])
 
 
-def get_allowlist(
-    params: Params, soar: SOARClient, asset: Asset
-) -> list[GetAllowlistOutput]:
+def get_allowlist(params: Params, soar: SOARClient, asset: Asset) -> list[GetAllowlistOutput]:
     try:
         with get_client(asset) as client:
-            settings, _response, error = (
-                client.zia.security_policy_settings.get_whitelist()
-            )
+            settings, _response, error = client.zia.security_policy_settings.get_whitelist()
             if error is not None:
                 raise RuntimeError(f"Zscaler API error: {error}")
 

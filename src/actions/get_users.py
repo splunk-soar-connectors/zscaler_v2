@@ -31,9 +31,7 @@ class GetUsersParams(Params):
     name: str | None = Param(description="User Name/ID")
     department: str | None = Param(description="User department")
     group: str | None = Param(description="User group")
-    limit: float | None = Param(
-        description="Maximum number of records to fetch", default=1000
-    )
+    limit: float | None = Param(description="Maximum number of records to fetch", default=1000)
 
 
 class DepartmentOutput(ActionOutput):
@@ -85,14 +83,8 @@ class GetUsersSummary(ActionOutput):
     total_users: int = OutputField(example_values=[10])
 
 
-def get_users(
-    params: GetUsersParams, soar: SOARClient, asset: Asset
-) -> list[GetUsersOutput]:
-    if (
-        params.limit is None
-        or not float(params.limit).is_integer()
-        or params.limit <= 0
-    ):
+def get_users(params: GetUsersParams, soar: SOARClient, asset: Asset) -> list[GetUsersOutput]:
+    if params.limit is None or not float(params.limit).is_integer() or params.limit <= 0:
         message = "Limit must be a positive integer."
         soar.set_message(message)
         raise ActionFailure(message)
@@ -116,9 +108,7 @@ def get_users(
                     if value:
                         query_params[key] = value
 
-                _users, response, error = client.zia.user_management.list_users(
-                    query_params
-                )
+                _users, response, error = client.zia.user_management.list_users(query_params)
                 if error is not None:
                     raise RuntimeError(f"Zscaler API error: {error}")
                 if response is None:
@@ -131,18 +121,14 @@ def get_users(
                     break
                 for user in page_users:
                     if not isinstance(user, dict):
-                        raise RuntimeError(
-                            "Zscaler API returned an invalid user record"
-                        )
+                        raise RuntimeError("Zscaler API returned an invalid user record")
                     raw_users.append(user)
                 remaining -= len(page_users)
                 page += 1
 
         rows: list[GetUsersOutput] = []
         for user in raw_users[:limit]:
-            if not isinstance(user.get("id"), int) or not isinstance(
-                user.get("name"), str
-            ):
+            if not isinstance(user.get("id"), int) or not isinstance(user.get("name"), str):
                 raise RuntimeError("Zscaler API returned an invalid user record")
 
             rows.append(GetUsersOutput(**user))

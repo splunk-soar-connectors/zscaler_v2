@@ -26,9 +26,7 @@ logger = getLogger()
 
 class RemoveAllowedWebDestinationParams(Params):
     destinations: str = Param(
-        description=(
-            "A comma-separated list of URLs, domains, IPv4 addresses, or IPv6 addresses"
-        ),
+        description=("A comma-separated list of URLs, domains, IPv4 addresses, or IPv6 addresses"),
         primary=True,
         allow_list=True,
     )
@@ -43,9 +41,7 @@ class RemoveAllowedWebDestinationSummary(PermissiveActionOutput):
     updated: list[str] = OutputField(example_values=["test 192.0.2.10"])
 
 
-def _summary(
-    updated: list[str], ignored: list[str]
-) -> RemoveAllowedWebDestinationSummary:
+def _summary(updated: list[str], ignored: list[str]) -> RemoveAllowedWebDestinationSummary:
     return RemoveAllowedWebDestinationSummary(updated=updated, ignored=ignored)
 
 
@@ -68,9 +64,7 @@ def remove_allowed_web_destination(
 
     try:
         with get_client(asset) as client:
-            settings, _response, error = (
-                client.zia.security_policy_settings.get_whitelist()
-            )
+            settings, _response, error = client.zia.security_policy_settings.get_whitelist()
             if error is not None:
                 raise RuntimeError(f"Zscaler API error: {error}")
             if settings is None:

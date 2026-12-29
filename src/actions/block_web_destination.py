@@ -26,9 +26,7 @@ logger = getLogger()
 
 class BlockWebDestinationParams(Params):
     destinations: str = Param(
-        description=(
-            "A comma-separated list of URLs, domains, IPv4 addresses, or IPv6 addresses"
-        ),
+        description=("A comma-separated list of URLs, domains, IPv4 addresses, or IPv6 addresses"),
         primary=True,
         allow_list=True,
     )
@@ -67,9 +65,7 @@ def block_web_destination(
 
     try:
         with get_client(asset) as client:
-            settings, _response, error = (
-                client.zia.security_policy_settings.get_blacklist()
-            )
+            settings, _response, error = client.zia.security_policy_settings.get_blacklist()
             if error is not None:
                 raise RuntimeError(f"Zscaler API error: {error}")
             if settings is None:
@@ -91,9 +87,7 @@ def block_web_destination(
             if changed is None:
                 raise RuntimeError("Zscaler API returned no updated blocklist")
 
-            activation, _activation_response, activation_error = (
-                client.zia.activate.activate()
-            )
+            activation, _activation_response, activation_error = client.zia.activate.activate()
             if activation_error is not None or activation is None:
                 detail = activation_error or "Zscaler API returned no activation data"
                 raise RuntimeError(

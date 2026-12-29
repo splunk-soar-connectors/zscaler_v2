@@ -74,17 +74,14 @@ EXPECTED_TABLE_COLUMNS = {
 def test_selected_table_columns_match_renderer_contract() -> None:
     app = create_zscaler_soar_connector_app()
     action_meta = {
-        action.identifier: action
-        for action in app.actions_manager.get_actions_meta_list()
+        action.identifier: action for action in app.actions_manager.get_actions_meta_list()
     }
 
     for identifier, expected_columns in EXPECTED_TABLE_COLUMNS.items():
         serialized = action_meta[identifier].model_dump()
         assert serialized["render"] == {"type": "table"}
 
-        selected_fields = [
-            field for field in serialized["output"] if "column_name" in field
-        ]
+        selected_fields = [field for field in serialized["output"] if "column_name" in field]
         selected_fields.sort(key=lambda field: field["column_order"])
 
         assert [field["column_name"] for field in selected_fields] == expected_columns

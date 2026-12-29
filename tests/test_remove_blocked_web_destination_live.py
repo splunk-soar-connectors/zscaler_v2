@@ -51,9 +51,7 @@ def test_remove_blocked_web_destination_live_handles_mixed_inputs(
         first, second = connector_app.actions_manager.get_action_results()[-2:]
     finally:
         with get_client(asset) as client:
-            client.zia.security_policy_settings.delete_urls_from_blacklist(
-                [_TEST_URL, _TEST_IP]
-            )
+            client.zia.security_policy_settings.delete_urls_from_blacklist([_TEST_URL, _TEST_IP])
             client.zia.activate.activate()
     assert first.get_status() is True, first.get_message()
     assert first.get_summary() == {"updated": [_TEST_URL, _TEST_IP], "ignored": []}

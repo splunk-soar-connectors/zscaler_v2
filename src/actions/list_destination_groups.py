@@ -38,9 +38,7 @@ class ListDestinationGroupParams(Params):
     category_type: str | None = Param(
         description="Comma-separated IP group types to include. This parameter is supported only when 'lite' is true"
     )
-    limit: float | None = Param(
-        description="Limit of the results to be retrieved", default=50
-    )
+    limit: float | None = Param(description="Limit of the results to be retrieved", default=50)
     lite: bool | None = Param(
         description="Whether to retrieve only limited information of IP destination groups. Includes ID, name and type of the IP destination groups",
         default=False,
@@ -75,9 +73,7 @@ def list_destination_groups(
     params: ListDestinationGroupParams, soar: SOARClient, asset: Asset
 ) -> list[ListDestinationGroupOutput]:
     group_ids = [
-        group_id.strip()
-        for group_id in (params.ip_group_ids or "").split(",")
-        if group_id.strip()
+        group_id.strip() for group_id in (params.ip_group_ids or "").split(",") if group_id.strip()
     ]
     try:
         numeric_group_ids = [int(group_id) for group_id in group_ids]
@@ -91,9 +87,7 @@ def list_destination_groups(
         raise ActionFailure(message)
 
     limit_value = 50 if params.limit is None else params.limit
-    if not numeric_group_ids and (
-        not float(limit_value).is_integer() or limit_value <= 0
-    ):
+    if not numeric_group_ids and (not float(limit_value).is_integer() or limit_value <= 0):
         message = "Limit must be a positive integer."
         soar.set_message(message)
         raise ActionFailure(message)
@@ -110,15 +104,13 @@ def list_destination_groups(
         with get_client(asset) as client:
             if numeric_group_ids:
                 for group_id in numeric_group_ids:
-                    group, response, error = (
-                        client.zia.cloud_firewall.get_ip_destination_group(group_id)
+                    group, response, error = client.zia.cloud_firewall.get_ip_destination_group(
+                        group_id
                     )
                     if error is not None:
                         raise RuntimeError(f"Zscaler API error: {error}")
                     if group is None or response is None:
-                        raise RuntimeError(
-                            f"Zscaler API returned no destination group {group_id}"
-                        )
+                        raise RuntimeError(f"Zscaler API returned no destination group {group_id}")
                     raw_group = response.get_body()
                     if not isinstance(raw_group, dict):
                         raise RuntimeError(
@@ -147,21 +139,15 @@ def list_destination_groups(
                     if error is not None:
                         raise RuntimeError(f"Zscaler API error: {error}")
                     if response is None:
-                        raise RuntimeError(
-                            "Zscaler API returned no destination group response"
-                        )
+                        raise RuntimeError("Zscaler API returned no destination group response")
                     page_groups = response.get_results()
                     if not isinstance(page_groups, list):
-                        raise RuntimeError(
-                            "Zscaler API returned an invalid destination group list"
-                        )
+                        raise RuntimeError("Zscaler API returned an invalid destination group list")
                     if not page_groups:
                         break
                     for page_group in page_groups:
                         if not isinstance(page_group, dict):
-                            raise RuntimeError(
-                                "Zscaler API returned an invalid destination group"
-                            )
+                            raise RuntimeError("Zscaler API returned an invalid destination group")
                         # Retain local filtering because zscaler-sdk-python 1.9.38's
                         # lite helper currently routes requests to the full endpoint.
                         if (
@@ -189,9 +175,7 @@ def list_destination_groups(
                 continue
             if params.lite:
                 group_data = {
-                    key: group_data[key]
-                    for key in ("id", "name", "type")
-                    if key in group_data
+                    key: group_data[key] for key in ("id", "name", "type") if key in group_data
                 }
             rows.append(ListDestinationGroupOutput(**group_data))
     except Exception as exc:

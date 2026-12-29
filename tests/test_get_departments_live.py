@@ -55,14 +55,11 @@ def test_get_departments_live_returns_oneapi_rows(
 
     rows = result.get_data()
     assert 0 < len(rows) <= 2
-    assert all(
-        {"id", "name"} <= set(row) <= {"id", "name", "isNonEditable"} for row in rows
-    )
+    assert all({"id", "name"} <= set(row) <= {"id", "name", "isNonEditable"} for row in rows)
     assert all(isinstance(row["id"], int) for row in rows)
     assert all(isinstance(row["name"], str) for row in rows)
     assert all(
-        row.get("isNonEditable") is None or isinstance(row["isNonEditable"], bool)
-        for row in rows
+        row.get("isNonEditable") is None or isinstance(row["isNonEditable"], bool) for row in rows
     )
     assert result.get_summary() == {
         "total_departments": len(rows),
@@ -90,6 +87,4 @@ def test_get_departments_live_filters_by_name(
     filtered_result = connector_app.actions_manager.get_action_results()[-1]
 
     assert filtered_result.get_status() is True, filtered_result.get_message()
-    assert department_name in {
-        department["name"] for department in filtered_result.get_data()
-    }
+    assert department_name in {department["name"] for department in filtered_result.get_data()}

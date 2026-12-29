@@ -49,9 +49,7 @@ def test_add_category_destination_live_supports_mixed_values(
                     parameters={
                         "category_id": category_id,
                         "destinations": ", ".join(_VALUES),
-                        "retaining_parent_category_destinations": ", ".join(
-                            _PARENT_VALUES
-                        ),
+                        "retaining_parent_category_destinations": ", ".join(_PARENT_VALUES),
                     },
                 )
             )
@@ -68,6 +66,4 @@ def test_add_category_destination_live_supports_mixed_values(
             client.zia.activate.activate()
     assert result.get_status() is True, result.get_message()
     assert all(value in result.get_data()[0]["urls"] for value in _VALUES)
-    assert all(
-        value in result.get_data()[0]["dbCategorizedUrls"] for value in _PARENT_VALUES
-    )
+    assert all(value in result.get_data()[0]["dbCategorizedUrls"] for value in _PARENT_VALUES)
